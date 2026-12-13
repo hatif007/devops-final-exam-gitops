@@ -14,7 +14,7 @@ spec:
           image: curlimages/curl:latest
           args:
             - "-fsS"
-            - "http://prd-flask-app-service:80"
+            - "http://{{ .Release.Name }}-service:{{ .Values.service.port }}"
       restartPolicy: Never
   
 {{- end }}
