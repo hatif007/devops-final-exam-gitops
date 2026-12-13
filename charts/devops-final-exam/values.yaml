@@ -21,4 +21,6 @@ ingress:
   enabled: true
   className: nginx
   path: /
-  pathType: Prefix    
+  pathType: Prefix 
+smokeTest:
+  enabled: false     

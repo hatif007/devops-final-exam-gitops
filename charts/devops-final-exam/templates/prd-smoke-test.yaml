@@ -1,4 +1,4 @@
-{{- if .Values.smokeTest.enabled }}
+{{- if (.Values.smokeTest).enabled }}
 apiVersion: batch/v1
 kind: Job
 metadata:
