@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  PORT: {{ .Values.pods.containerPort | quote }}
+---
+      containers:
+      - name: {{ .Release.Name }}
+        image: {{ .Values.pods.image }}:{{ .Values.pods.tag }}
+        ports:
+        - containerPort: {{ .Values.pods.containerPort }}
+        envFrom:
+        - configMapRef:
+            name: {{ .Release.Name }}-config
