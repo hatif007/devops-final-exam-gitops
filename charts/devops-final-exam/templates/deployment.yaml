@@ -15,6 +15,9 @@ spec:
       containers:
       - name: {{ .Release.Name }}
         image: {{ .Values.pods.image }}:{{ .Values.pods.tag }}
+        envFrom:
+        - configMapRef:
+            name: {{ .Release.Name }}-config  
         ports:
         - containerPort: {{ .Values.pods.containerPort }}
         resources:
