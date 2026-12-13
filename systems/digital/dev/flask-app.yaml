@@ -6,7 +6,6 @@ metadata:
   name: dev-flask-app-config
 data:
   PORT: "8082"
-
 ---
 # Source: devops-final-exam/templates/service.yaml
 apiVersion: v1
@@ -44,7 +43,10 @@ spec:
     spec:
       containers:
       - name: dev-flask-app
-        image: hatif007/devops-final-exam:github-71
+        image: hatif007/devops-final-exam:github-72
+        envFrom:
+        - configMapRef:
+            name: dev-flask-app-config  
         ports:
         - containerPort: 8082
         resources:
@@ -54,14 +56,3 @@ spec:
           limits:
             memory: "2Gi"
             cpu: "500m"
-
----
-# Source: devops-final-exam/templates/configmap.yaml
-containers:
-      - name: dev-flask-app
-        image: hatif007/devops-final-exam:github-71
-        ports:
-        - containerPort: 8082
-        envFrom:
-        - configMapRef:
-            name: dev-flask-app-config
