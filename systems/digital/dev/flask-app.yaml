@@ -1,0 +1,67 @@
+---
+# Source: devops-final-exam/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dev-flask-app-config
+data:
+  PORT: "8082"
+
+---
+# Source: devops-final-exam/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-flask-app-service
+spec:  
+  selector:
+    app: dev-flask-app
+  type: LoadBalancer
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 8082
+    
+
+              
+
+---
+# Source: devops-final-exam/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-flask-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dev-flask-app
+  template:
+    metadata:
+      labels:
+        app: dev-flask-app
+    spec:
+      containers:
+      - name: dev-flask-app
+        image: hatif007/devops-final-exam:github-71
+        ports:
+        - containerPort: 8082
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "100m"
+          limits:
+            memory: "2Gi"
+            cpu: "500m"
+
+---
+# Source: devops-final-exam/templates/configmap.yaml
+containers:
+      - name: dev-flask-app
+        image: hatif007/devops-final-exam:github-71
+        ports:
+        - containerPort: 8082
+        envFrom:
+        - configMapRef:
+            name: dev-flask-app-config
