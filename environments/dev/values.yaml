@@ -1,9 +1,15 @@
 pods:
   image: hatif007/devops-final-exam
-  tag: "github-72"
-  replicas: 2
+  tag: "github-71"
+  replicas: 2 
   port: 5001
   containerPort: 8082
+
+service:
+  type: LoadBalancer
+  port: 5001
+  targetPort: 8082
+
 resources:
   requests:
     cpu: "100m"
@@ -11,5 +17,6 @@ resources:
   limits:
     cpu: "500m"
     memory: "2Gi"
+
 ingress:
   enabled: false
