@@ -2,7 +2,12 @@ pods:
   image: hatif007/devops-final-exam
   tag: "github-72"
   replicas: 1
+  port: 5003
   containerPort: 8082
+service:
+  type: LoadBalancer
+  port: 5003
+  targetPort: 8082  
 resources:
   requests:
     cpu: "100m"

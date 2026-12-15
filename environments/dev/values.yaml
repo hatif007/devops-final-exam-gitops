@@ -2,6 +2,7 @@ pods:
   image: hatif007/devops-final-exam
   tag: "github-72"
   replicas: 2
+  port: 5001
   containerPort: 8082
 resources:
   requests:
